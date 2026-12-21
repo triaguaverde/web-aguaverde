@@ -1,13 +1,12 @@
 ---
-nombre: " ¿Cuánto cuesta la cuota anual?"
-layout: feature
+pregunta: "¿Qué incluye cada plan?"
 pagina: precios
+orden: 5
 ---
-# La cuota más baja de Madrid
 
-## La cuota de socio tiene validez anual, de septiembre a septiembre, y es de **tan sólo 35€/año**.
+## La cuota de socio tiene validez anual, de septiembre a septiembre, y es de **tan sólo 35€/año**, o **70€/año** si quieres entrenar en la piscina.
 
-# Elige tu plan de entrenamiento
+## Elige tu plan de entrenamiento
 
 ## PLAN BÁSICO (35€/año)
 
@@ -16,13 +15,13 @@ Por sólo 35€/año (menos de 3€/mes!) todos los socios tienen acceso al plan
 * Participar en los entrenamientos conjuntos que se organizan específicamente para socios.
 * Acceso a la sección exclusiva en el foro donde puedes encontrar planes de entrenamiento para distintas modalidades
 
-## PISCINA (15€/mes)
+## CUOTA CON PISCINA (70€/año)
 
-El coste total del entrenamiento en la piscina depende de los días que acudas al entrenamiento dirigido, a partir de **15€/mes por un día de entrenamiento. Nadie más ofrece tanto por tan poco.**
+La cuota con piscina incluye todo lo del plan básico y **los entrenamientos de natación con el club. Nadie más ofrece tanto por tan poco.**
 
 También existe, gracias a la cesión que tenemos con las instalaciones municipales, la posibilidad de nadar por libre en los horarios que tenemos asignados. Infórmate si estás interesado en esta modalidad.
 
-*\*La cuota municipal para el acceso a las instalaciones es aparte, y se pagará anualmente de acuerdo a las tarifas que establezca el Ayuntamiento de Madrid cada temporada.*
+*\*El acceso a la piscina (cuota municipal de las instalaciones) se paga aparte, cada temporada, según las tarifas del Ayuntamiento de Madrid.*
 
 ## PLAN ACTIVA (15€/mes)
 

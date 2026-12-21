@@ -1,15 +1,14 @@
 ---
-nombre: ¿Qué requisitos debo cumplir para ser socio?
-layout: feature
+pregunta: "¿Qué requisitos hay?"
 pagina: requisitos
+orden: 4
 ---
-# ¿Qué requisitos debo cumplir para ser socio?
 
 El único requisito es **tener ganas** y querer unirte a nosotros. No tenemos ningún tipo de restricción por edad, nivel o aspiraciones. **En este club todo el mundo es bienvenido.**
 
-## [](https://aguaverde.org/info/requisitos#%C2%BFc%C3%B3mo-puedo-hacerme-socio)¿Cómo puedo hacerme socio?
+## ¿Cómo puedo hacerme socio?
 
-Es muy fácil. Sólo tienes que registrarte en [nuestro foro](https://foro.aguaverde.org/), seleccionando la opción Estoy de acuerdo, registrarme como socio.
+Es muy fácil. Sólo tienes que registrarte en [nuestro foro](https://foro.triatlonaguaverde.org/), seleccionando la opción Estoy de acuerdo, registrarme como socio.
 
 Una vez  completados todos tus datos personales y habiendo satisfecho el pago de la cuota anual serás Aguaverdiano de pleno derecho.
 

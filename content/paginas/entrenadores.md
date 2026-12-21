@@ -1,11 +1,10 @@
 ---
-nombre: " ¿Quiénes son nuestros entrenadores?"
-layout: feature
+pregunta: "¿Quién entrena?"
 pagina: entrenadores
+orden: 3
 ---
-# ¿Quiénes son nuestros entrenadores?
 
-## [](https://aguaverde.org/info/entrenadores#jos%C3%89-antonio-fanego-s%C3%81nchez)JOSÉ ANTONIO FANEGO SÁNCHEZ
+## JOSÉ ANTONIO FANEGO SÁNCHEZ
 
 ![jose antonio fanego sanchez](/images/entrenadores/fanego.png)
 
@@ -14,7 +13,7 @@ Fanego es el **responsable de entrenamientos de distancia sprint y olímpica**�
 * Entrenador por la Federación Española de Triatlon, nivel 2
 * Especialista en nutrición y larga distancia por la FETRI
 
-## [](https://aguaverde.org/info/entrenadores#pablo-garcia-traba)PABLO GARCIA TRABA
+## PABLO GARCIA TRABA
 
 ![pablo garcia traba](/images/entrenadores/loko.png)
 

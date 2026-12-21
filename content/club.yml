@@ -1,0 +1,32 @@
+intro: >-
+  El club lleva en activo desde 2004. Aunque la mayor parte de nuestros socios
+  están en Madrid, y estamos afiliados a la Federación Madrileña de Triatlón,
+  siempre podrás unirte a nosotros independientemente de donde seas.
+ofrecemos:
+  - Cuotas asequibles
+  - Natación en pleno centro de Madrid
+  - Grupos para todos los niveles
+  - Entrenamientos personalizados
+  - Grupo de supernenas
+  - Uno de los foros de triatlón más activos
+cuotas_intro: Planes de entrenamiento ajustados a todos los objetivos y todos los bolsillos.
+cuotas:
+  - nombre: Cuota básica
+    precio: 35 €/año
+    detalle: >-
+      De septiembre a septiembre. Entrenamientos conjuntos para socios y acceso
+      a los planes de entrenamiento del foro.
+  - nombre: Cuota con piscina
+    precio: 70 €/año
+    detalle: >-
+      De septiembre a septiembre. Todo lo de la cuota básica más los
+      entrenamientos de natación con el club.
+  - nombre: Plan Activa
+    precio: 15 €/mes
+    detalle: >-
+      Seguimiento de los entrenadores en Training Peaks y grupo de WhatsApp
+      dedicado.
+  - nombre: Plan Activa Plus
+    precio: 25 €/mes
+    detalle: >-
+      Plan de entrenamiento totalmente personalizado en Training Peaks.

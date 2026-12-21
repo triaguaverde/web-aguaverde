@@ -1,0 +1,62 @@
+[build]
+  command = "npm run generate"
+  publish = ".output/public"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Old info pages now live as FAQ answers on /info. Real 301s for search engines
+# (the generated pages also carry a meta refresh as a fallback).
+
+[[redirects]]
+  from = "/natacion"
+  to = "/info#natacion"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/carrera"
+  to = "/info#carrera"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/entrenadores"
+  to = "/info#entrenadores"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/foro"
+  to = "/info#foro"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/requisitos"
+  to = "/info#requisitos"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/precios"
+  to = "/info#precios"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ventajas"
+  to = "/info#ventajas"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/federarse"
+  to = "/info#federarse"
+  status = 301
+  force = true
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

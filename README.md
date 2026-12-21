@@ -1,69 +1,47 @@
-# aguaverde-web
+# web-aguaverde
 
-## Build Setup
+Web del Club Triatlón Aguaverde ([triatlonaguaverde.org](https://triatlonaguaverde.org)). Nuxt 4 + Nuxt Content 3 + Tailwind CSS 4, generada como sitio estático y editable con Decap CMS en `/admin`.
+
+## Requisitos
+
+Node 22.5 o superior (ver `.nvmrc`). Nuxt Content usa el conector SQLite nativo de Node.
+
+## Desarrollo
 
 ```bash
-# install dependencies
-$ npm install
-
-# serve with hot reload at localhost:3000
-$ npm run dev
-
-# build for production and launch server
-$ npm run build
-$ npm run start
-
-# generate static project
-$ npm run generate
+npm install
+npm run dev        # http://localhost:3000
+npm run generate   # sitio estático en .output/public
+npm run preview
 ```
 
-For detailed explanation on how things work, check out the [documentation](https://nuxtjs.org).
+## Estructura
 
-## Special Directories
+| Ruta | Qué es |
+|---|---|
+| `app/pages/` | `/`, `/info` (El club), `/blog` (Noticias), `/mujer`, `/cal`, `/contacto` |
+| `app/components/` | Cabecera, pie, banda "Ven a entrenar", calendario, aviso de cookies |
+| `shared/utils/informacion.ts` | Enlaces de la cabecera, email, WhatsApp, foro, redes |
+| `app/assets/css/main.css` | Colores, tipografías (Barlow / Barlow Condensed) y botones |
+| `content/club.yml` | Texto de El club, "Qué ofrecemos" y cuotas |
+| `content/paginas/` | Preguntas frecuentes de El club (`pagina` es el ancla: `/info#natacion`) |
+| `content/posts/` | Noticias (`AAAA-MM-DD-titulo.md` → `/blog/AAAA-MM-DD-titulo`; `fecha` y `lugar` opcionales) |
+| `content/features/`, `entrenadores/`, `patrocinadores/` | Bloques de la home |
+| `content.config.ts` | Esquema de cada colección |
+| `public/admin/` | Decap CMS |
+| `public/img/` | Imágenes subidas desde el CMS |
 
-You can create the following extra directories, some of which have special behaviors. Only `pages` is required; you can delete them if you don't want to use their functionality.
+Las URLs antiguas de información (`/natacion`, `/precios`…) redirigen a su pregunta en `/info` (`routeRules` en `nuxt.config.ts`).
 
-### `assets`
+El calendario lee en el navegador el Google Calendar público del club y deduce la disciplina por el título del evento (natación, ciclismo, running; triatlones y duatlones cuentan como competición). La clave está en `nuxt.config.ts` (`runtimeConfig.public`) y se puede sobrescribir con `NUXT_PUBLIC_GOOGLE_CALENDAR_KEY`.
 
-The assets directory contains your uncompiled assets such as Stylus or Sass files, images, or fonts.
+## SEO y LLMs
 
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/assets).
+- Cada página define título, descripción, URL canónica y tarjetas para redes con `usePageSeo` (`app/composables/usePageSeo.ts`). La imagen por defecto para compartir es `public/og.jpg` (1200×630).
+- Datos estructurados (schema.org, JSON-LD): el club (`SportsOrganization`) en todas las páginas, `FAQPage` en `/info` y `NewsArticle` en cada noticia.
+- `/sitemap.xml`, `/llms.txt` y `/llms-full.txt` se generan desde el contenido en cada build (`server/routes/`), así que se actualizan solos al publicar desde el CMS. `public/robots.txt` apunta al sitemap.
+- Las URLs antiguas (`/natacion`…) devuelven 301 en Netlify (`netlify.toml`).
 
-### `components`
+## Despliegue
 
-The components directory contains your Vue.js components. Components make up the different parts of your page and can be reused and imported into your pages, layouts and even other components.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/components).
-
-### `layouts`
-
-Layouts are a great help when you want to change the look and feel of your Nuxt app, whether you want to include a sidebar or have distinct layouts for mobile and desktop.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/layouts).
-
-
-### `pages`
-
-This directory contains your application views and routes. Nuxt will read all the `*.vue` files inside this directory and setup Vue Router automatically.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/get-started/routing).
-
-### `plugins`
-
-The plugins directory contains JavaScript plugins that you want to run before instantiating the root Vue.js Application. This is the place to add Vue plugins and to inject functions or constants. Every time you need to use `Vue.use()`, you should create a file in `plugins/` and add its path to plugins in `nuxt.config.js`.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/plugins).
-
-### `static`
-
-This directory contains your static files. Each file inside this directory is mapped to `/`.
-
-Example: `/static/robots.txt` is mapped as `/robots.txt`.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/static).
-
-### `store`
-
-This directory contains your Vuex store files. Creating a file in this directory automatically activates Vuex.
-
-More information about the usage of this directory in [the documentation](https://nuxtjs.org/docs/2.x/directory-structure/store).
+`netlify.toml` ejecuta `npm run generate` y publica `.output/public` con Node 22. El CMS usa Netlify Identity + Git Gateway sobre `master`.

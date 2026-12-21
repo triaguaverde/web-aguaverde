@@ -1,11 +1,10 @@
 ---
-nombre: " El foro"
-layout: feature
+pregunta: "¿Para qué sirve el foro?"
 pagina: foro
+orden: 8
 ---
-# El foro
 
-Aguaverde es un club que se apoya en el uso de las **nuevas tecnologías**, y la principal forma que tienen los socios de comunicarse entre ellos es haciendo uso del [foro](https://foro.aguaverde.org/).
+Aguaverde es un club que se apoya en el uso de las **nuevas tecnologías**, y la principal forma que tienen los socios de comunicarse entre ellos es haciendo uso del [foro](https://foro.triatlonaguaverde.org/).
 
 En el foro se proponen quedadas, se organiza el calendario de competiciones y se habla de cosas relacionadas o no con el deporte, como ofertas en material, consejos deportivos, nutrición, etc. 
 
@@ -13,11 +12,11 @@ De esta forma, los socios se pueden mantener actualizados en todo momento, y con
 
 El registro en el foro está abierto a todos, aunque hay ciertas secciones de acceso exclusivo para socios.
 
-## [](https://aguaverde.org/info/foro#registrarse)Registrarse
+## Registrarse
 
-### [](https://aguaverde.org/info/foro#como-socio)Como socio
+### Como socio
 
-Si quieres registrarte como socio, selecciona la opción “estoy de acuerdo, registrarme como socio”. De esta forma, se te pedirán los datos personales necesarios para formar parte del club.[](https://aguaverde.org/info/foro#no-socio)
+Si quieres registrarte como socio, selecciona la opción “estoy de acuerdo, registrarme como socio”. De esta forma, se te pedirán los datos personales necesarios para formar parte del club.
 
 ### No socio
 

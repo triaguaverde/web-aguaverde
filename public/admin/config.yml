@@ -1,0 +1,113 @@
+backend:
+  name: git-gateway
+  # The site deploys from master. (It used to be blog_posts, which was never merged,
+  # so CMS edits never reached the live site.)
+  branch: master
+
+locale: es
+
+# Local editing without login: run `npm run cms` next to `npm run dev`,
+# then open http://localhost:3000/admin/. Decap only uses this on localhost.
+local_backend: true
+
+# ASCII file names (and URLs): 'Duatlón' → 'duatlon'
+slug:
+  encoding: ascii
+  clean_accents: true
+
+media_folder: public/img
+public_folder: /img
+
+collections:
+  - name: posts
+    label: Noticias
+    label_singular: Noticia
+    folder: content/posts
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    fields:
+      - { label: Título, name: title, widget: string }
+      - { label: Imagen, name: thumbnail, widget: image, required: false }
+      - { label: Fecha de la prueba, name: fecha, widget: datetime, time_format: false, date_format: 'DD/MM/YYYY', format: 'YYYY-MM-DD', required: false, hint: 'Si se deja vacío se usa la fecha de publicación' }
+      - { label: Lugar, name: lugar, widget: string, required: false }
+      - { label: Contenido, name: body, widget: markdown }
+
+  - name: club
+    label: El club
+    files:
+      - name: club
+        label: Página El club
+        file: content/club.yml
+        fields:
+          - { label: Texto de introducción, name: intro, widget: text }
+          - { label: Qué ofrecemos, name: ofrecemos, widget: list, field: { label: Punto, name: punto, widget: string } }
+          - { label: Texto de cuotas, name: cuotas_intro, widget: string }
+          - label: Cuotas
+            name: cuotas
+            widget: list
+            fields:
+              - { label: Nombre, name: nombre, widget: string }
+              - { label: Precio, name: precio, widget: string }
+              - { label: Detalle, name: detalle, widget: text }
+
+  - name: paginas
+    label: Preguntas frecuentes
+    label_singular: Pregunta
+    description: Preguntas de la página El club. Las URLs antiguas (/natacion, /precios…) llevan a su pregunta.
+    folder: content/paginas
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: pregunta
+    summary: '{{orden}}. {{pregunta}}'
+    sortable_fields: ['orden']
+    slug: '{{slug}}'
+    fields:
+      - { label: Pregunta, name: pregunta, widget: string }
+      - { label: Identificador (URL), name: pagina, widget: string, hint: 'Sin espacios ni tildes, p. ej. natacion' }
+      - { label: Orden, name: orden, widget: number, value_type: int }
+      - { label: Respuesta, name: body, widget: markdown }
+
+  - name: features
+    label: Mucho más que triatlón (home)
+    label_singular: Punto
+    folder: content/features
+    extension: md
+    format: frontmatter
+    create: true
+    slug: '{{slug}}'
+    sortable_fields: ['orden']
+    fields:
+      - { label: Título, name: title, widget: string }
+      - { label: Descripción, name: description, widget: text }
+      - { label: Orden, name: orden, widget: number, value_type: int }
+
+  - name: entrenadores
+    label: Entrenadores (home)
+    label_singular: Entrenador
+    folder: content/entrenadores
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: nombre
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    fields:
+      - { label: Nombre, name: nombre, widget: string }
+      - { label: Cita, name: descripcion, widget: text }
+      - { label: Foto, name: thumbnail, widget: image, required: false }
+
+  - name: patrocinadores
+    label: Patrocinadores
+    label_singular: Patrocinador
+    folder: content/patrocinadores
+    extension: md
+    format: frontmatter
+    create: true
+    identifier_field: nombre
+    slug: '{{year}}-{{month}}-{{day}}-{{slug}}'
+    fields:
+      - { label: Nombre, name: nombre, widget: string }
+      - { label: Web, name: url, widget: string, pattern: ['^https?://', 'Debe empezar por https://'] }
+      - { label: Logo, name: thumbnail, widget: image }

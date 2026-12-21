@@ -1,9 +1,8 @@
 ---
-nombre: " Licencia de la federación"
-layout: feature
+pregunta: "¿Me federo?"
 pagina: federarse
+orden: 7
 ---
-# Licencia de la federación
 
 Muchos triatletas opinan que tienen un nivel demasiado bajo o que compiten en muy pocas pruebas y por tanto no les merece la pena federarse. Este **planteamiento es incorrecto**, puesto que la licencia federativa no sólo sirve para obtener descuento en las inscripciones de ciertas pruebas.
 
@@ -13,10 +12,10 @@ Este seguro puede resultar muy útil para todos los triatletas independientement
 
 Por último, federarte te dará la oportunidad de participar en competiciones por equipos que es, sin duda, una de las modalidades más divertidas y espectaculares.
 
-## [](https://aguaverde.org/info/federarse#%C2%BFcu%C3%A1nto-cuesta-la-licencia)¿Cuánto cuesta la licencia?
+## ¿Cuánto cuesta la licencia?
 
 Los precios de las licencias son públicos y dependen de las Federaciones Territoriales.
 
 Lo que sí hacemos desde el club es tramitar de forma gratuita y online a los socios la licencia en la Federación Madrileña Triatlón. Recuerda que **federarse a través de un club tiene descuento en el precio**.
 
-![logo Federación Madrileña Triatlón](images/logo-triatlon-madrid.png)
+![logo Federación Madrileña Triatlón](/images/logo-triatlon-madrid.png)
