@@ -11,7 +11,7 @@ Node 22.5 o superior (ver `.nvmrc`). Nuxt Content usa el conector SQLite nativo 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run generate   # sitio estático en .output/public
+npm run generate   # sitio estático en dist/
 npm run preview
 ```
 
@@ -44,4 +44,4 @@ El calendario lee en el navegador el Google Calendar público del club y deduce 
 
 ## Despliegue
 
-`netlify.toml` ejecuta `npm run generate` y publica `.output/public` con Node 22. El CMS usa Netlify Identity + Git Gateway sobre `master`.
+`netlify.toml` ejecuta `npm run generate` y publica `dist` con Node 22. El CMS usa Netlify Identity + Git Gateway sobre `master`.
