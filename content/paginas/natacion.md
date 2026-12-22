@@ -1,11 +1,10 @@
 ---
-nombre: Natacion
-layout: feature
+pregunta: "¿Dónde nadáis?"
 pagina: natacion
+orden: 1
 ---
-# ¿Dónde nadamos?
 
-Entrenamos la natación en la piscina del polideportivo Marqués de Samaranch en Arganzuela.
+Entrenamos la natación en la piscina del centro deportivo municipal Palos de la Frontera, en Madrid.
 
 ![](/images/natacion.png)
 

@@ -1,9 +1,8 @@
 ---
-nombre: ¿Que ventajas tiene ser Aguaverde?
-layout: feature
+pregunta: "¿Qué ventajas tengo?"
 pagina: ventajas
+orden: 6
 ---
-# ¿Que ventajas tiene ser Aguaverde?
 
 * Formarás parte de la familia aguaverdiana, con 100 socios repartidos por toda España.
 * Acceso a planes de entrenamiento adaptados a todos los niveles

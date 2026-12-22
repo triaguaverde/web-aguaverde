@@ -1,0 +1,140 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+  --font-sans: 'Barlow', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Barlow Condensed', 'Barlow', ui-sans-serif, sans-serif;
+
+  --color-ink: #142018;
+  --color-paper: #f5f7f2;
+  --color-rana: #376f31;
+  --color-rana-light: #449a40;
+  --color-morado: #4f49ad;
+  --color-morado-btn: #5753c9;
+  --color-lavanda: #bab8f0;
+  --color-lavanda-light: #dfdefb;
+  --color-agua: #2b5d96;
+}
+
+@layer base {
+  html,
+  body {
+    /* clip, not hidden: hidden turns body into a scroll container and breaks the sticky header */
+    @apply overflow-x-clip bg-white text-ink antialiased;
+  }
+}
+
+/* Page gutter used by every section (≈72px at 1600px) */
+@utility wrap {
+  @apply mx-auto w-full max-w-[1600px] px-5 md:px-[4.5%];
+}
+
+/* Big condensed uppercase headings */
+@utility display {
+  @apply font-display leading-[0.92] font-extrabold tracking-tight uppercase;
+}
+
+@utility btn {
+  @apply inline-flex items-center justify-center rounded px-7 py-4 text-lg leading-none font-bold transition-colors;
+}
+
+@utility btn-primary {
+  @apply btn bg-morado-btn text-white hover:bg-morado;
+}
+
+@utility btn-light {
+  @apply btn bg-white text-ink hover:bg-lavanda-light;
+}
+
+@utility btn-outline {
+  @apply btn border-2 border-white text-white hover:bg-white hover:text-ink;
+}
+
+/* Markdown from content/ */
+.prose-av {
+  @apply prose prose-lg max-w-none text-ink/75;
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-links: var(--color-rana);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-bullets: var(--color-rana-light);
+}
+
+.prose-av :is(h2, h3) {
+  @apply font-display font-extrabold tracking-tight uppercase;
+}
+
+.prose-av img {
+  @apply max-h-96 rounded;
+}
+
+/* Content v3 wraps headings in self-anchors: keep them looking like headings */
+.prose-av :is(h1, h2, h3, h4) a {
+  @apply text-inherit no-underline;
+  font-weight: inherit;
+}
+
+/* Dark variant (featured news): use together with .prose-av */
+.prose-av-dark {
+  @apply text-white/90;
+  --tw-prose-bold: var(--color-lavanda);
+  --tw-prose-links: var(--color-lavanda);
+}
+
+/* Load / scroll reveal. `reveal-ready` is set by an inline script in <head> before first paint,
+   and only when the user has not asked for reduced motion; app/plugins/reveal.client.ts adds
+   `is-visible` as each section enters the viewport. Without JS the content is never hidden. */
+.reveal-ready main :is(section, article) {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal-ready main :is(section, article) :is(section, article) {
+  opacity: 1;
+  transform: none;
+}
+.reveal-ready main :is(section, article).is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* Cards inside a revealed section come in one after another */
+.reveal-ready main [data-stagger] > * {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal-ready main .is-visible [data-stagger] > * {
+  opacity: 1;
+  transform: none;
+}
+.reveal-ready main [data-stagger] > :nth-child(2) {
+  transition-delay: 0.1s;
+}
+.reveal-ready main [data-stagger] > :nth-child(3) {
+  transition-delay: 0.2s;
+}
+.reveal-ready main [data-stagger] > :nth-child(4) {
+  transition-delay: 0.3s;
+}
+.reveal-ready main [data-stagger] > :nth-child(n + 5) {
+  transition-delay: 0.4s;
+}
+
+/* Page change */
+.page-enter-active,
+.page-leave-active {
+  transition: opacity 0.2s ease;
+}
+.page-enter-from,
+.page-leave-to {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .page-enter-active,
+  .page-leave-active {
+    transition: none;
+  }
+}
